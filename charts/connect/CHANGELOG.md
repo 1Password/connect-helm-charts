@@ -10,6 +10,12 @@
 ## Security
 * A user-friendly description of a security fix. {issue-number}
 
+[//]: # (START/v2.4.4)
+# v2.4.4
+
+## Security
+* Bump Connect to v1.8.5 to pull in the latest security patches.
+
 [//]: # (START/v2.4.3)
 # v2.4.3
 
