@@ -465,6 +465,9 @@ operator:
     # -- Set trust.secret to the secret name containing the Connect TLS cert when using a self-signed cert.
     trust: {}
 
+  # -- Additional Operator arguments, one string per argument. Appended after built-in flags. For example, `["--metrics-bind-address=:9090"]`. Setting `--metrics-secure=false` exposes metrics over HTTP without authentication.
+  extraArgs: []
+
 # 1Password Acceptance Tests Functionality
 acceptanceTests:
   # -- Enable acceptance tests for the chart
