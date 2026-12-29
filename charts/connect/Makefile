@@ -23,9 +23,12 @@ YELLOW := \033[0;33m
 BLUE := \033[0;34m
 NC := \033[0m # No Color
 
-.PHONY: help test-e2e test-e2e-setup test-e2e-run cleanup-test-e2e check-deps revert-ci-files
+.PHONY: help test-operator-args test-e2e test-e2e-setup test-e2e-run cleanup-test-e2e check-deps revert-ci-files
 
-test-e2e: check-deps test-e2e-setup test-e2e-run cleanup-test-e2e ## Run end-to-end tests (full workflow)
+test-e2e: check-deps test-operator-args test-e2e-setup test-e2e-run cleanup-test-e2e ## Run end-to-end tests (full workflow)
+
+test-operator-args: ## Validate operator arguments without a cluster
+	@bash ../../tests/operator-extra-args.sh .
 
 test-e2e-setup: ## Setup test environment
 	@echo "$(BLUE)Setting up test environment...$(NC)"
@@ -189,7 +192,7 @@ help: ## Show this help message
 	@awk 'BEGIN {FS = ":.*?## "} /^install.*:.*?## / {printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo ""
 	@echo "$(BLUE)Testing Commands:$(NC)"
-	@awk 'BEGIN {FS = ":.*?## "} /^test-e2e.*:.*?## / {printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*?## "} /^test-.*:.*?## / {printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo ""
 	@echo "$(BLUE)Utility Commands:$(NC)"
 	@awk 'BEGIN {FS = ":.*?## "} /^(check-deps|show-config|revert-ci-files):.*?## / {printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
