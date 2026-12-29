@@ -6,9 +6,30 @@
 
 ## Fixes
 * A user-friendly description of a fix. {issue-number}
+* Default Connect pods to `fsGroupChangePolicy: OnRootMismatch` to preserve cache file permissions on persistent volumes when the volume root already matches. (#299)
+  * If you upgrade with `--reuse-values`, add `--set connect.podSecurityContext.fsGroupChangePolicy=OnRootMismatch` to adopt the new default.
+  * The policy does not repair existing cache files. Restore any affected files to mode `0600` once.
 
 ## Security
 * A user-friendly description of a security fix. {issue-number}
+
+[//]: # (START/v2.4.4)
+# v2.4.4
+
+## Security
+* Bump Connect to v1.8.5 to pull in the latest security patches.
+
+[//]: # (START/v2.4.3)
+# v2.4.3
+
+## Security
+* Bump Connect to v1.8.4 and the 1Password Operator to v1.12.1 to pull in the latest security patches. (#301)
+
+[//]: # (START/v2.4.2)
+# v2.4.2
+
+## Security
+* Bump Connect version to v1.8.3, which remediates CVEs in the Connect images.
 
 [//]: # (START/v2.4.1)
 # v2.4.1

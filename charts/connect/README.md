@@ -130,7 +130,7 @@ To disable this, you can run `helm install` with the [`--skip-crds` flag](https:
 | connect.pdb.minAvailable | int | `0` | Number of pods that are available after eviction as number or percentage (eg.: 50%) |
 | connect.podAnnotations | object | `{}` | Additional annotations to be added to the Connect API pods. |
 | connect.podLabels | object | `{}` | Additional labels to be added to the Connect API pods. |
-| connect.podSecurityContext | object | `{"fsGroup":999,"runAsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod securityContext to be added to the Connect pods. |
+| connect.podSecurityContext | object | `{"fsGroup":999,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":999,"runAsNonRoot":true,"runAsUser":999,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod securityContext to be added to the Connect pods. On supported volumes, kubelet skips recursive permission changes when the volume root already matches the requested group and permissions. This keeps cached files at mode 0600 but does not repair files already changed to 0660. |
 | connect.priorityClassName | string | `""` | [priorityClassName](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/) to apply to the Connect API deployment resource. |
 | connect.probes.liveness | bool | `true` | Denotes whether the 1Password Connect API will be continually checked by Kubernetes for liveness and restarted if the pod becomes unresponsive |
 | connect.probes.readiness | bool | `true` | Denotes whether the 1Password Connect API readiness probe will operate and ensure the pod is ready before serving traffic |
@@ -166,6 +166,7 @@ To disable this, you can run `helm install` with the [`--skip-crds` flag](https:
 | operator.create | bool | `false` | Denotes whether the 1Password Operator will be deployed |
 | operator.customEnvVars | list | `[]` | Custom environment variables for the 1Password Operator container. |
 | operator.enableAnnotations | bool | `false` | Passes the `--enable-annotations` flag to the Operator container when true. |
+| operator.extraArgs | list | `[]` | Additional Operator arguments, one string per argument. Appended after built-in flags. For example, `["--metrics-bind-address=:9090"]`. Setting `--metrics-secure=false` exposes metrics over HTTP without authentication. |
 | operator.hpa.annotations | object | `{}` | Additional annotations to be added to the HPA Operator |
 | operator.hpa.avgCpuUtilization | int | `50` | Average CPU utilization percentage for the Operator pod |
 | operator.hpa.avgMemoryUtilization | int | `50` | Average Memory utilization percentage for the Operator pod |
@@ -212,5 +213,5 @@ To disable this, you can run `helm install` with the [`--skip-crds` flag](https:
 | operator.token.name | string | `"onepassword-token"` | The name of Kubernetes Secret containing the 1Password Connect API token |
 | operator.token.value | string | `nil` | An API token generated for 1Password Connect to be used by the 1Password Operator |
 | operator.tolerations | list | `[]` | List of tolerations to be added to the Operator pods. |
-| operator.version | string | `"1.12.0"` | The 1Password Operator version to pull |
+| operator.version | string | `"1.12.1"` | The 1Password Operator version to pull |
 | operator.watchNamespace | list | `[]` | A list of namespaces for the 1Password Operator to watch and manage. Use the empty list to watch all namespaces. |
