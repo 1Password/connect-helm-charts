@@ -10,6 +10,11 @@
           "enum": ["connect", "service-account"],
           "description": "Denotes authentication method that 1Password Operator will use to access 1Password secrets."
         },
+        "extraArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Additional command-line arguments for the 1Password Operator."
+        },
         "enableAnnotations": {
           "type": "boolean",
           "description": "Passes the --enable-annotations flag to the Operator container when true."
