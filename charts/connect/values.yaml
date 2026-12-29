@@ -181,8 +181,12 @@ connect:
   podLabels: {}
 
   # -- Pod securityContext to be added to the Connect pods.
+  # On supported volumes, kubelet skips recursive permission changes when the
+  # volume root already matches the requested group and permissions. This keeps
+  # cached files at mode 0600 but does not repair files already changed to 0660.
   podSecurityContext:
     fsGroup: 999
+    fsGroupChangePolicy: OnRootMismatch
     runAsUser: 999
     runAsGroup: 999
     runAsNonRoot: true
