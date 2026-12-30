@@ -37,7 +37,7 @@ jobs:
           ref: ${{ github.event.inputs.checkout-ref }}
 
       - name: Set up Helm
-        uses: step-security/setup-helm@104176d810f424da7451a3fe25620d40c4dfb883 # v5.0.1
+        uses: step-security/setup-helm@d6c52855952f912d0ee11db1899b5429b3ddc654 # v5.1.0
 
       - name: Set up ct CLI
         uses: step-security/chart-testing-action@e66d34fcc8fcc5da27c3442bd532031edb3ce1aa # v2.8.0

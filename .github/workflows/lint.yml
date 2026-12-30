@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Helm
-        uses: step-security/setup-helm@104176d810f424da7451a3fe25620d40c4dfb883 # v5.0.1
+        uses: step-security/setup-helm@d6c52855952f912d0ee11db1899b5429b3ddc654 # v5.1.0
 
       # Set up Python for ct lint, which needs Python for Yamale and yamllint
       - name: Set up Python
