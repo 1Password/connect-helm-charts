@@ -40,7 +40,7 @@ jobs:
         uses: step-security/setup-helm@104176d810f424da7451a3fe25620d40c4dfb883 # v5.0.1
 
       - name: Set up ct CLI
-        uses: step-security/chart-testing-action@e66d34fcc8fcc5da27c3442bd532031edb3ce1aa # v2.8.0
+        uses: step-security/chart-testing-action@877d2a5d4d9cb1af8a9d7fb79c7b2fd2e8d07e1f # v2.9.0
 
       - name: Check if chart has changed
         id: list-changed
