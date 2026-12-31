@@ -31,6 +31,25 @@ More information about 1Password Connect and how to generate a 1Password Connect
 
 To deploy the Kubernetes operator without also deploying 1Password Connect (for example, to deploy multiple operators on a single cluster), use `--set connect.create=false` in your install command.
 
+## Use existing Kubernetes Secrets
+
+If you manage Secrets separately from Helm, you can reference them by name and key without storing credentials in your values file. Create both Secrets in the release namespace before deploying Connect and the Operator.
+
+For example, store the contents of `1password-credentials.json` under the `credentials.json` key in `my-connect-credentials` and the Connect API token under the `access-token` key in `my-connect-token`. Use the following values for installs and upgrades.
+
+```yaml
+connect:
+  credentialsName: my-connect-credentials
+  credentialsKey: credentials.json
+operator:
+  create: true
+  token:
+    name: my-connect-token
+    key: access-token
+```
+
+Leave `connect.credentials`, `connect.credentials_base64`, and `operator.token.value` unset so the chart references the existing Secrets without creating them.
+
 ## Configuration Values
 
 The 1Password Connect Helm chart offers many configuration options for deployment. Please refer to the list below for information on what configuration options are available as well as what the default configuration options are.
